@@ -213,7 +213,7 @@ make bench ARGS="--method get"            # parallel GET instead of GetBatch
 - Reports include median wall time, aggregate MB/s, p50/p99 request latency, host, CPU count, and TCP RTT to B2 and AIS, written to `results/stage_time-<timestamp>.{json,md}` (change with `--out-dir`). Record link bandwidth alongside.
 - Run from a node in the GPU cluster, against your real B2 region, on an otherwise idle AIS cluster. On Linux, drop the page cache between runs: `sync && echo 3 | sudo tee /proc/sys/vm/drop_caches`. This repository publishes no numbers.
 
-Without a cache, B2 GETs scale with objects x nodes x jobs; with AIS, with objects per cache fill. Price them with the current [B2 pricing page](https://www.backblaze.com/cloud-storage/pricing) and reconcile with B2 reports.
+Without a cache, B2 GETs scale with objects x nodes x jobs; with AIS, with objects per cache fill. Price them with the current [B2 pricing page](https://www.backblaze.com/cloud-storage/pricing?utm_source=github&utm_medium=readme&utm_campaign=ai_artifacts&utm_content=b2ai-aistore-b2-gr00t-robotics-training) and reconcile with B2 reports.
 
 ## Tests
 
