@@ -170,6 +170,8 @@ It reports files verified and bytes read to stderr at startup, about every five 
 
 `.env` is shell-sourced, so quote values containing spaces or `#`. Unit tests never source it.
 
+The sample's S3 clients append `b2ai-aistore-b2-gr00t-robotics-training` to the `User-Agent` header on requests to B2 and the AIStore gateway. AIStore makes its own upstream requests to B2.
+
 `make run` options: `--dataset-prefix`, `--run-name`, `--checkpoint-prefix` (default `checkpoints`), `--stage-dir` (node-local disk), `--output-dir`, `--stage-method getbatch|get`, `--embodiment-tag`, `--modality-config-path`, `--num-gpus`, `--max-steps`, `--sync-interval`, `--dry-run`, then `-- <GR00T args>`. Anything after `--` goes to `launch_finetune.py` unchanged, e.g. `ARGS="-- --use-wandb --save-steps 500 --global-batch-size 64"`. The wrapper reserves dataset, output, base-model, GPU-count, and `--experiment-name` flags so checkpoint sync watches the right directory. `--num-gpus N` uses `torchrun --standalone` on one node, so concurrent jobs on a host get distinct rendezvous ports. `--num-gpus 1` keeps only the first device in an inherited `CUDA_VISIBLE_DEVICES`. See `uv run python -m aistore_b2_gr00t.finetune --help`.
 
 **Larger dataset.** `unitree_g1.LMPnPAppleToPlateDC` is one task from GR00T-X-Embodiment-Sim (CC BY 4.0, 103 episodes, 213 files, ~375 MB, LeRobot `v2.1`). It matches GR00T's pre-registered `UNITREE_G1` tag, so no modality config is required:
