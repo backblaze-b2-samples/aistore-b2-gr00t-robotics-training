@@ -46,6 +46,8 @@ StageMethod = Literal["getbatch", "get"]
 # Placeholder credentials for AIS: botocore insists on signing, AIS (no AuthN) ignores it.
 AIS_ANON_USER = "ais-anonymous"
 
+_S3_USER_AGENT = "b2ai-aistore-b2-gr00t-robotics-training"
+
 # Above the default 16 workers so threaded GETs don't queue on connections.
 _MAX_POOL = 64
 # Upper bound for one AIS prefetch/evict job. The SDK polls every timeout/64 s (~28 s).
@@ -80,7 +82,11 @@ def b2_client(cfg: Config) -> S3Client:
         region_name=cfg.b2_region,
         aws_access_key_id=cfg.b2_key_id,
         aws_secret_access_key=cfg.b2_app_key,
-        config=BotoConfig(max_pool_connections=_MAX_POOL, retries={"mode": "adaptive"}),
+        config=BotoConfig(
+            max_pool_connections=_MAX_POOL,
+            retries={"mode": "adaptive"},
+            user_agent_extra=_S3_USER_AGENT,
+        ),
     )
 
 
@@ -102,6 +108,7 @@ def ais_s3_client(cfg: Config) -> S3Client:
             max_pool_connections=_MAX_POOL,
             retries={"mode": "standard"},
             s3={"addressing_style": "path"},
+            user_agent_extra=_S3_USER_AGENT,
         ),
     )
 

@@ -3,6 +3,7 @@
 import hashlib
 import io
 import json
+from contextlib import closing
 from types import SimpleNamespace
 
 import pytest
@@ -366,6 +367,12 @@ def test_ais_backend_gets_reads_cluster_performance(monkeypatch):
     cluster = SimpleNamespace(get_performance=lambda: PERF)
     monkeypatch.setattr(storage, "ais_client", lambda cfg: SimpleNamespace(cluster=lambda: cluster))
     assert storage.ais_backend_gets(None) == (5, 350)
+
+
+@pytest.mark.parametrize("factory", [storage.b2_client, storage.ais_s3_client])
+def test_s3_clients_set_sample_user_agent(factory, fake_env):
+    with closing(factory(Config.from_env())) as client:
+        assert client.meta.config.user_agent_extra == "b2ai-aistore-b2-gr00t-robotics-training"
 
 
 def test_b2_client_requires_credentials(fake_env, monkeypatch):
